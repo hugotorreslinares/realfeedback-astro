@@ -1,0 +1,65 @@
+---
+import Icon from "./Icon.astro";
+import { PANEL_SIZE } from "../lib/scoring";
+---
+
+<section aria-labelledby="upload-heading" class="space-y-6">
+  <h2 id="upload-heading" class="sr-only">Enviar una fotografía a revisión</h2>
+
+  <div
+    id="drop-zone"
+    class="group relative flex min-h-[280px] cursor-pointer flex-col items-center justify-center border-[3px] border-dashed border-ink/35 bg-paper/60 p-8 text-center transition-colors duration-200 hover:border-flare"
+  >
+    <input
+      type="file"
+      id="file-input"
+      accept="image/jpeg,image/png,image/webp,image/avif"
+      class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+      aria-label="Elegir una fotografía"
+    />
+
+    <div id="upload-prompt" class="space-y-4">
+      <div
+        class="shadow-hard mx-auto flex h-20 w-20 items-center justify-center border-2 border-ink bg-flare text-white transition-transform group-hover:-translate-y-1"
+      >
+        <Icon name="camera" class="h-9 w-9" />
+      </div>
+      <div>
+        <p class="text-lg font-semibold">Arrastra tu fotografía o elígela desde tu equipo</p>
+        <p class="eyebrow mt-2">JPG · PNG · WebP · AVIF — hasta 5 MB</p>
+      </div>
+    </div>
+
+    <div id="preview-container" class="relative hidden w-full items-center justify-center">
+      <img
+        id="image-preview"
+        src=""
+        alt="Vista previa de la fotografía seleccionada"
+        class="shadow-hard max-h-72 border-2 border-ink object-contain"
+      />
+      <button
+        id="remove-image"
+        type="button"
+        class="absolute top-2 right-2 flex h-10 w-10 items-center justify-center border-2 border-ink bg-ink text-paper transition-colors hover:bg-flare"
+        aria-label="Quitar la fotografía"
+      >
+        <Icon name="close" class="h-4 w-4" />
+      </button>
+      <span
+        id="preview-meta"
+        class="data absolute bottom-2 left-2 border-2 border-ink bg-card px-2 py-1 text-[0.65rem]"
+      ></span>
+    </div>
+  </div>
+
+  <div class="text-center">
+    <button id="analyze-btn" type="button" disabled class="btn btn-primary w-full px-10 py-4 md:w-auto">
+      Enviar al panel de {PANEL_SIZE} colegas
+    </button>
+  </div>
+
+  <div id="loading-indicator" class="hidden space-y-4 py-10 text-center" role="status" aria-live="polite">
+    <div class="mx-auto h-12 w-12 animate-spin border-4 border-flare border-t-transparent"></div>
+    <p id="loading-text" class="eyebrow">Buscando colegas disponibles…</p>
+  </div>
+</section>

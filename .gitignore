@@ -1,0 +1,16 @@
+# dependencias
+node_modules/
+
+# build
+dist/
+.vercel/
+.astro/
+
+# entorno
+.env
+.env.production
+.env.local
+
+# sistema
+.DS_Store
+*.log

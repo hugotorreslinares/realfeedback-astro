@@ -1,0 +1,58 @@
+---
+import Icon from "./Icon.astro";
+import { PANEL_SIZE } from "../lib/scoring";
+---
+
+<header class="panel shadow-hard-lg mb-10 flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between">
+  <div>
+    <span
+      class="data shadow-hard-sm mb-3 inline-block border-2 border-ink bg-flare px-3 py-1 text-[0.6rem] font-semibold tracking-[0.2em] text-white uppercase"
+    >
+      Revisión por colegas
+    </span>
+    <h1 class="text-3xl leading-none font-bold tracking-tight md:text-[2.6rem]">
+      Real<span class="text-flare">Feedback</span>
+    </h1>
+    <p class="text-muted mt-2 max-w-md text-sm">
+      Cada foto que subes va a un panel de {PANEL_SIZE} colegas con mejor reputación que tú. Te dicen qué
+      falla y por qué.
+    </p>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-end gap-3">
+    <div class="shadow-hard-sm flex items-center gap-3 border-2 border-ink bg-paper px-4 py-3">
+      <img
+        id="user-avatar"
+        src=""
+        alt=""
+        class="hidden h-8 w-8 border-2 border-ink object-cover"
+        referrerpolicy="no-referrer"
+      />
+      <div class="text-right">
+        <span class="eyebrow block">Fotógrafo</span>
+        <span id="display-user" class="data block max-w-[9rem] truncate text-sm font-semibold whitespace-nowrap">—</span>
+      </div>
+    </div>
+    <div class="shadow-hard-sm border-2 border-ink bg-pulse/15 px-4 py-3 text-right">
+      <span class="eyebrow block">Puntos</span>
+      <span id="user-points" class="data text-pulse block text-lg font-semibold">0</span>
+    </div>
+    <div id="quota-badge" class="shadow-hard-sm hidden border-2 border-ink bg-paper px-4 py-3 text-right">
+      <span class="eyebrow block">Revisiones</span>
+      <span id="quota-text" class="data block text-sm font-semibold whitespace-nowrap">—</span>
+    </div>
+    <button id="open-rewards" type="button" class="btn btn-flare px-4 py-3" aria-haspopup="dialog">
+      <Icon name="gift" class="h-4 w-4" />
+      <span class="hidden sm:inline">Canjear</span>
+    </button>
+    <button
+      id="logout"
+      type="button"
+      class="btn btn-ghost px-3 py-3"
+      title="Cerrar sesión"
+      aria-label="Cerrar sesión"
+    >
+      <Icon name="logout" class="h-4 w-4" />
+    </button>
+  </div>
+</header>

@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   RealFeedback — sistema de diseño
+   Dirección: brutalismo minimalista y alegre. Papel claro, tinta
+   oscura, sombras duras sin blur, esquinas rectas —sin radio en
+   ningún elemento— y una paleta vibrante de acentos, cada uno con un
+   solo trabajo (acción, éxito, luz, concepto). La tipografía mono
+   carga todo lo que es dato (puntajes, rangos, identificadores de
+   colegas).
+------------------------------------------------------------------- */
+
+@theme {
+  --color-ink: #201d2e;
+  --color-paper: #fff7ec;
+  --color-card: #ffffff;
+  --color-flare: #ff5470;
+  --color-pulse: #1fbf75;
+  --color-sun: #ffb703;
+  --color-concept: #7c5cff;
+  --color-muted: #6f6a7d;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@utility shadow-hard {
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+
+@utility shadow-hard-lg {
+  box-shadow: 8px 8px 0 0 var(--color-ink);
+}
+
+@utility shadow-hard-sm {
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+
+@utility border-brut {
+  border-width: 3px;
+  border-color: var(--color-ink);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    /* Retícula sutil: el papel milimetrado del cuaderno de un fotógrafo */
+    background-image:
+      linear-gradient(to right, rgba(32, 29, 46, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(32, 29, 46, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-flare);
+    outline-offset: 3px;
+  }
+
+  /* Esquinas rectas en todo el sistema: cualquier utilidad rounded-*
+     que se cuele en un componente nuevo queda anulada acá a propósito. */
+  * {
+    border-radius: 0 !important;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-card border-brut shadow-hard;
+  }
+
+  .eyebrow {
+    font-family: var(--font-data);
+    @apply text-[0.65rem] uppercase tracking-[0.18em] text-muted font-medium;
+  }
+
+  .data {
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border-brut
+           px-6 py-3 text-sm font-bold shadow-hard transition-[transform,box-shadow,background-color]
+           duration-150 cursor-pointer;
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 var(--color-ink);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 var(--color-ink);
+  }
+
+  .btn-primary {
+    @apply bg-ink text-paper;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-flare);
+  }
+
+  .btn-flare {
+    @apply bg-flare text-white;
+  }
+
+  .btn-ghost {
+    @apply bg-card text-ink;
+  }
+
+  .btn:disabled {
+    @apply cursor-not-allowed border-ink/30 bg-ink/12 text-ink/40 shadow-none;
+  }
+
+  .field {
+    @apply w-full border-brut bg-card px-4 py-3 text-sm font-medium shadow-hard
+           placeholder:text-muted/60;
+  }
+}
+
+/* Revelación escalonada del panel: cada colega "llega" en secuencia */
+@keyframes juror-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.juror-card {
+  animation: juror-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .juror-card,
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

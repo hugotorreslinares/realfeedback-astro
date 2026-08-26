@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import UploadPanel from "../components/UploadPanel.astro";
+import ReviewPanel from "../components/ReviewPanel.astro";
+import HistoryPanel from "../components/HistoryPanel.astro";
+import Dialogs from "../components/Dialogs.astro";
+---
+
+<Layout
+  title="RealFeedback — crítica fotográfica por colegas"
+  description="Sube tu fotografía y recibe una revisión argumentada de cinco colegas con mejor reputación. Puntajes por encuadre, iluminación y concepto."
+>
+  <div class="mx-auto  px-5 py-10 md:py-14">
+    <SiteHeader />
+
+    <main class="panel shadow-hard-lg space-y-10 p-6 md:p-10">
+      <UploadPanel />
+      <ReviewPanel />
+      <HistoryPanel />
+    </main>
+
+    <footer class="eyebrow mt-10 text-center">
+      RealFeedback · revisión por colegas, no likes
+    </footer>
+  </div>
+
+  <Dialogs />
+
+  <script>
+    import "../scripts/app.ts";
+  </script>
+</Layout>
